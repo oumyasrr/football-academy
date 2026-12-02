@@ -74,6 +74,7 @@ export interface Config {
     clinics: Clinic;
     timeSlots: TimeSlot;
     bookings: Booking;
+    coaches: Coach;
     throttle: Throttle;
     members: Member;
     'payload-kv': PayloadKv;
@@ -88,6 +89,9 @@ export interface Config {
     timeSlots: {
       bookings: 'bookings';
     };
+    coaches: {
+      trainingSessions: 'clinics';
+    };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
@@ -96,6 +100,7 @@ export interface Config {
     clinics: ClinicsSelect<false> | ClinicsSelect<true>;
     timeSlots: TimeSlotsSelect<false> | TimeSlotsSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
+    coaches: CoachesSelect<false> | CoachesSelect<true>;
     throttle: ThrottleSelect<false> | ThrottleSelect<true>;
     members: MembersSelect<false> | MembersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -264,8 +269,30 @@ export interface Clinic {
    * If your course gave you a personal code for warm-up 4, put it in this summary.
    */
   summary: string;
+  coaches?: (number | Coach)[] | null;
   timeSlots?: {
     docs?: (number | TimeSlot)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coaches".
+ */
+export interface Coach {
+  id: number;
+  name: string;
+  /**
+   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  specialisation: string;
+  biography: string;
+  trainingSessions?: {
+    docs?: (number | Clinic)[];
     hasNextPage?: boolean;
     totalDocs?: number;
   };
@@ -405,6 +432,10 @@ export interface PayloadLockedDocument {
         value: number | Booking;
       } | null)
     | ({
+        relationTo: 'coaches';
+        value: number | Coach;
+      } | null)
+    | ({
         relationTo: 'throttle';
         value: number | Throttle;
       } | null)
@@ -531,6 +562,7 @@ export interface ClinicsSelect<T extends boolean = true> {
   startTime?: T;
   endTime?: T;
   summary?: T;
+  coaches?: T;
   timeSlots?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -559,6 +591,19 @@ export interface BookingsSelect<T extends boolean = true> {
   note?: T;
   member?: T;
   requestId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coaches_select".
+ */
+export interface CoachesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  specialisation?: T;
+  biography?: T;
+  trainingSessions?: T;
   updatedAt?: T;
   createdAt?: T;
 }
