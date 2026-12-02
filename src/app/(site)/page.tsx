@@ -1,4 +1,4 @@
-// The home page. It shows what a user comes to do: book the repair clinic. Everything on it comes from
+// The home page. It shows what a user comes to do: book a training session. Everything on it comes from
 // the records editors keep in /admin (the home page's title and intro, the clinic, and the pricing rule
 // in the Site facts global), never from a copy typed here, so a fact changed in /admin is right on
 // every page at once.
@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic'
 
 // The home page's picture, from the media library. To use another one, upload it in /admin and put
 // its file name here.
-const HOME_IMAGE = 'workshop-tools'
+const HOME_IMAGE = 'football-training.jpg'
 
 export default async function HomePage() {
   const payload = await getPayload({ config })
