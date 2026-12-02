@@ -14,11 +14,11 @@ export const dynamic = 'force-dynamic'
 
 // The clinic's picture, from the media library (the seed uploads it). To use another one, upload it
 // in /admin and put its file name here.
-const CLINIC_IMAGE = 'clinic-tools'
+const CLINIC_IMAGE = 'football-training.jpg'
 
 export const metadata: Metadata = {
-  title: 'Repair clinic',
-  description: 'Book a time slot at the Football Academy repair clinic and bring your bicycle for a check or a repair.',
+  title: 'Training sessions',
+  description: 'Explore Football Academy training sessions and reserve your place.',
 }
 
 export default async function ClinicsPage() {
@@ -30,14 +30,14 @@ export default async function ClinicsPage() {
   return (
     <div className="pb-6">
       <PageTitle
-        title="Repair clinic"
-        intro="Bring your bicycle to the clinic for a check or a repair. Book a time slot first, so we are ready for you."
+        title="Training sessions"
+        intro="Explore our football training sessions and book a time slot that suits you."
         image={imageFrom(picture)}
       />
       {clinics.length === 0 ? (
         <Notice tone="warning" label="Not open yet" className="max-w-3xl">
-          <p className="font-heading text-xl font-extrabold">The repair clinic opens soon</p>
-          <p>When it opens, you can book a time slot on this page and bring your bicycle for a check or a repair.</p>
+          <p className="font-heading text-xl font-extrabold">Training sessions are coming soon</p>
+          <p>When sessions become available, you can reserve your place here.</p>
         </Notice>
       ) : (
         <ul className="grid max-w-3xl gap-block">
