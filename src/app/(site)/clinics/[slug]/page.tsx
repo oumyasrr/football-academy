@@ -6,6 +6,7 @@
 // e-mail address.
 import { randomUUID } from 'node:crypto'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
@@ -29,7 +30,7 @@ type Props = { params: Promise<{ slug: string }> }
 // cache(): the page and its browser-tab title ask for the same record once per visit.
 const findClinic = cache(async (slug: string) => {
   const payload = await getPayload({ config })
-  const found = await payload.find({ collection: 'clinics', where: { slug: { equals: slug } }, depth: 0, limit: 1, joins: false })
+  const found = await payload.find({ collection: 'clinics', where: { slug: { equals: slug } }, depth: 1, limit: 1, joins: false })
   return found.docs[0]
 })
 
@@ -120,6 +121,17 @@ export default async function ClinicPage({ params }: Props) {
           <section aria-labelledby="about" className="grid gap-3">
             <h2 id="about" className="text-2xl">About the training</h2>
             <p className="max-w-(--container-reading)">{clinic.summary}</p>
+          </section>
+
+          <section aria-labelledby="training-coaches" className="grid gap-3">
+            <h2 id="training-coaches" className="text-2xl">Your coaches</h2>
+            {(clinic.coaches ?? []).some(coach => typeof coach === 'object' && coach !== null) ? (
+              <ul className="grid gap-2">
+                {(clinic.coaches ?? []).map(coach => typeof coach === 'object' && coach !== null ? (
+                  <li key={coach.id}><Link href={`/coaches/${coach.slug}`}>{coach.name}</Link> — {coach.specialisation}</li>
+                ) : null)}
+              </ul>
+            ) : <p>Coaches will be announced soon.</p>}
           </section>
 
           <section aria-labelledby="book" className="framed grid gap-5 p-5 offset-coral sm:p-8">
