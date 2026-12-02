@@ -1,6 +1,6 @@
 // The frame around every public page: the font, the colours (globals.css), the header with the menu,
 // the page itself in <main>, and the footer. The admin (/admin) has its own frame in (payload).
-import { Analytics } from '@vercel/analytics/next'
+import { SiteAnalytics } from '@/components/site/SiteAnalytics'
 import type { Metadata } from 'next'
 import { Hanken_Grotesk } from 'next/font/google'
 import type { ReactNode } from 'react'
@@ -38,7 +38,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         <Footer />
         {/* Page views for Vercel Web Analytics, only when NEXT_PUBLIC_ANALYTICS is "vercel" (see
             src/lib/analytics.ts). Without it, the site loads no analytics script at all. */}
-        {process.env.NEXT_PUBLIC_ANALYTICS === 'vercel' && <Analytics />}
+        {process.env.NEXT_PUBLIC_ANALYTICS === 'vercel' && <SiteAnalytics />}
       </body>
     </html>
   )
