@@ -16,8 +16,8 @@
 ## The decision
 
 - **We chose:** OpenStreetMap on the Contact page.
-- **What we installed, and where its settings are:** An iframe using the OpenStreetMap export URL in src/app/(site)/contact/page.tsx, following recipe R11. The map shows an illustrative point in Ghent, explicitly not a real training venue. A separate link and the existing location text remain available. No API key is needed.
-- **How we checked that it does what we expected:** Live verification is pending: after deployment, open Contact on desktop and at 390px width, check the map, marker, attribution and external link, and verify that the privacy notice describes the map.
+- **What we installed, and where its settings are:** An iframe using the OpenStreetMap export URL in src/app/(site)/contact/page.tsx, following recipe R11. The map shows an illustrative point near the Blaarmeersen sports park entrance in Ghent, explicitly not a real training venue. A separate link and the existing location text remain available. No API key is needed.
+- **How we checked that it does what we expected:** The initial city-centre map loaded on desktop, with visible attribution; zoom and the external link worked according to the tester. The revised location still needs verification: after deployment, open Contact on desktop and at 390px width, check the map, marker, attribution and external link, and verify that the privacy notice describes the map.
 - **Who took part in the decision:** Oumayma Aouassar with AI assistance; other team members' approval is not yet confirmed.
 
 ## Why
@@ -40,6 +40,8 @@
 | --- | --- | --- |
 | OpenStreetMap Export | https://wiki.openstreetmap.org/wiki/Export | 3 December 2026 |
 | OpenStreetMap Foundation Privacy Policy | https://osmfoundation.org/wiki/Privacy_Policy | 3 December 2026 |
+
+The revised marker uses the entrance coordinates published by Stad Gent: https://stad.gent/nl/blaarmeersen/plan-en-contact-blaarmeersen (checked 3 December 2026). The academy has no affiliation with the park.
 
 ## Review when
 
