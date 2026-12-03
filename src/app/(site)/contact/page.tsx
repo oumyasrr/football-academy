@@ -38,6 +38,19 @@ export default async function ContactPage() {
           <dd className="min-w-0 [overflow-wrap:anywhere]">{facts.place}</dd>
         </dl>
       )}
+      <section aria-labelledby="location-map" className="grid max-w-(--container-reading) gap-4">
+        <h2 id="location-map" className="text-xl">Our location</h2>
+        <p>Explore Ghent on the map below. The marker is an illustrative city-centre location, not a real Football Academy training venue.</p>
+        {/* The course map embed keeps the map attribution and a separate link as a fallback. */}
+        <iframe
+          title="OpenStreetMap: illustrative location in Ghent"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=3.7150%2C51.0515%2C3.7275%2C51.0570&layer=mapnik&marker=51.0543%2C3.7212"
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          className="h-80 w-full rounded-frame border border-line"
+        />
+        <p><a href="https://www.openstreetmap.org/?mlat=51.0543&amp;mlon=3.7212#map=17/51.0543/3.7212">Open the map on OpenStreetMap</a></p>
+      </section>
     </PlainPage>
   )
 }
