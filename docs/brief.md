@@ -19,8 +19,8 @@ Prepared for oumyasrr with AI assistance, 3 December 2026.
 
 | Comparable site (its address) | Date we looked | One thing we learned from it |
 | --- | --- | --- |
-| [360 Football Training](https://360ft.be/) | 3 December 2026 (AI-assisted review of retrieved page content) | Present distinct training programmes with practical schedules and clear registration links. |
-| [RAAL Performance Academy](https://www.raal.be/raal-performance-academy/) | 3 December 2026 (AI-assisted review of retrieved page content) | Explain the skills developed, coaching qualifications, training times and location before registration. |
+| [360 Football Training](https://360ft.be/) | 3 December 2026 | Present distinct training programmes with practical schedules and clear registration links. |
+| [RAAL Performance Academy](https://www.raal.be/raal-performance-academy/) | 3 December 2026 | Explain the skills developed, coaching qualifications, training times and location before registration. |
 
 | What we do not know yet | How and when we will find out |
 | --- | --- |
