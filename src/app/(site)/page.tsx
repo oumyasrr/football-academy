@@ -1,9 +1,10 @@
 // The home page. It shows what a user comes to do: book a training session. Everything on it comes from
-// the records editors keep in /admin (the home page's title and intro, the clinic, and the pricing rule
+// the records editors keep in /admin (the home page's title and intro, the training sessions, and the pricing rule
 // in the Site facts global), never from a copy typed here, so a fact changed in /admin is right on
 // every page at once.
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
+import { FramedCard } from '@/components/site/FramedCard'
 import { Hero } from '@/components/site/Hero'
 import { Notice } from '@/components/site/Notice'
 import { Badge } from '@/components/ui/badge'
@@ -24,8 +25,8 @@ export default async function HomePage() {
   // One after the other, not all at once: simple to read, and quick enough for a page this small.
   const home = (await payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, limit: 1 })).docs[0]
   const picture = (await payload.find({ collection: 'media', where: { filename: { contains: HOME_IMAGE } }, limit: 1 })).docs[0]
-  // The newest clinic: the one a user can book now.
-  const clinic = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 1 })).docs[0]
+  // Show the available training choices instead of sending users to the newest record.
+  const clinics = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, pagination: false })).docs
   // The facts several pages share, such as the pricing rule (src/globals/SiteFacts.ts).
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
@@ -36,29 +37,36 @@ export default async function HomePage() {
         text={home?.intro}
         image={imageFrom(picture)}
         actions={
-          <ButtonLink href={clinic ? `/clinics/${clinic.slug}` : '/clinics'} size="lg">
+          <ButtonLink href="/clinics" size="lg">
             Book a training session
           </ButtonLink>
         }
       />
 
       <section aria-labelledby="clinic" className="grid gap-block">
-        <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
+        <div className="grid justify-items-start gap-3">
           <Badge tone="coral">Improve your game</Badge>
           <h2 id="clinic" className="text-2xl">Training sessions</h2>
-          {clinic ? (
-            <>
-              <p className="font-semibold">{clinic.name} · {formatWhen(clinic)}</p>
-              <p>{clinic.summary}</p>
-              <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
-            </>
-          ) : (
-            <>
-              <p className="font-semibold">New training sessions coming soon</p>
-              <p>Explore our upcoming training sessions and reserve your place to improve your football skills.</p>
-            </>
-          )}
+          <p>Choose the training programme that matches your goals.</p>
         </div>
+        {clinics.length > 0 ? (
+          <ul className="grid gap-block md:grid-cols-2 lg:grid-cols-3">
+            {clinics.map((clinic) => (
+              <li key={clinic.id} className="grid">
+                <FramedCard title={clinic.name} href={`/clinics/${clinic.slug}`} accent="coral" headingLevel="h3">
+                  <p className="font-semibold">{formatWhen(clinic)}</p>
+                  <p>{clinic.summary}</p>
+                  <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
+                </FramedCard>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <Notice>
+            <p className="font-semibold">New training sessions coming soon</p>
+            <p>Explore our upcoming training sessions and reserve your place to improve your football skills.</p>
+          </Notice>
+        )}
         {facts.pricingRule && (
           <Notice>
             <p>{facts.pricingRule}</p>
