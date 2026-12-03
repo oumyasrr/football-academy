@@ -35,6 +35,7 @@ export function Footer() {
         </nav>
         <p className="border-t border-line pt-6 text-sm text-ink-soft sm:col-span-2">
           Football Academy is a fictional example site for the course Building better websites.
+          {' '}Team 14 · Team code: T14-99QR.
         </p>
       </div>
     </footer>
