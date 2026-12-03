@@ -37,6 +37,8 @@ Written by oumyasrr, with AI assistance drafting the report from the actual test
 
 - **Device and browser:** On 2 December 2026, desktop Chrome and Chrome responsive mode at 390 × 844. Both tasks (booking a training and finding a coach and related training) were completed. On 3 December, the revised homepage was visually checked at desktop and phone width, and the primary task was retested by the family member.
 - **What we found with the keyboard only, and at phone width:** On 2 December both tasks were completed using Tab and Enter, with visible focus, and both were completed at phone width. The revised homepage was checked visually on 3 December; a complete keyboard-only regression test on the final version remains to be done.
+- **Capacity check (R12), 3 December 2026:** A temporary Technical Skills slot for 19 December at 11:00 with one place was booked and displayed Full. Capacity was raised to two; two browser tabs showed one place left. The first submission succeeded and the stale second submission was refused with “This slot is full. Choose another time.” Admin showed exactly Capacity Test 1 and Capacity Test 2, not Capacity Test 3. This was a sequential stale-form test, not a simultaneous load test.
+- **Future availability:** Seven regular slots were added and verified in admin, through 17 January 2027.
 - **Our decision:** Hold final hand-in until the final-version regression checks and remaining release documentation are complete. The current educational demonstration is deployed.
 
 ## Not tested yet
