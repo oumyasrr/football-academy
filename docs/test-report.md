@@ -36,15 +36,14 @@ Written by oumyasrr, with AI assistance drafting the report from the actual test
 ## The release check
 
 - **Device and browser:** On 2 December 2026, desktop Chrome and Chrome responsive mode at 390 × 844. Both tasks (booking a training and finding a coach and related training) were completed. On 3 December, the revised homepage was visually checked at desktop and phone width, and the primary task was retested by the family member.
-- **What we found with the keyboard only, and at phone width:** On 2 December both tasks were completed using Tab and Enter, with visible focus, and both were completed at phone width. The revised homepage was checked visually on 3 December; a complete keyboard-only regression test on the final version remains to be done.
+- **What we found with the keyboard only, and at phone width:** On 2 December both tasks were completed using Tab and Enter, with visible focus, and both were completed at phone width. The revised homepage was checked visually on 3 December; both tasks were subsequently repeated successfully in Chrome mobile emulation (requested 390 × 844), with screenshots of the booking confirmation and related training detail. The project owner also confirmed successful keyboard-only completion of both tasks on 3 December.
 - **Capacity check (R12), 3 December 2026:** A temporary Technical Skills slot for 19 December at 11:00 with one place was booked and displayed Full. Capacity was raised to two; two browser tabs showed one place left. The first submission succeeded and the stale second submission was refused with “This slot is full. Choose another time.” Admin showed exactly Capacity Test 1 and Capacity Test 2, not Capacity Test 3. This was a sequential stale-form test, not a simultaneous load test.
 - **Future availability:** Seven regular slots were added and verified in admin, through 17 January 2027.
-- **Our decision:** Hold final hand-in until the final-version regression checks and remaining release documentation are complete. The current educational demonstration is deployed.
+- **Our decision:** Both task regression checks passed on 3 December; hold final hand-in until remaining release checks and documentation are complete. The current educational demonstration is deployed.
 
 ## Not tested yet
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| Final-version full keyboard regression and both tasks at phone width | A recent layout or navigation change could introduce an accessibility or navigation regression. |
 | Screen reader use and a wider range of real devices | Some users may have difficulty understanding form controls or feedback. |
 | Performance under heavy traffic and concurrent bookings on the final live version | Slow responses or capacity conflicts may occur under load. |
