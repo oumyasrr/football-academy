@@ -1,8 +1,7 @@
 // The facts of the example site. When you turn the starter into your own project, this file and the
 // seed are where the example content lives.
 //
-// Football Academy is a made-up bicycle repair service at a college. Every fact here comes from the
-// course's Football Academy fact sheet, so the site, the lessons and the exercises all tell the same story.
+// Football Academy is a fictional football training academy created for a university project.
 //
 // The seed (src/seed/seed.ts) copies these facts into the database ONCE per database: after its first
 // complete run it notes in the database that the example was added, and every later run, on each
@@ -24,7 +23,7 @@
 export const SITE_NAME = 'Football Academy'
 
 // The browser tab's title. The home page shows the name alone; every other page gives only its own part
-// (such as "Repair clinic") and Next.js adds " · " and the name after it, so a tab or a bookmark says both
+// (such as "Training sessions") and Next.js adds " · " and the name after it, so a tab or a bookmark says both
 // what the page is and which site it belongs to. Used by src/app/(site)/layout.tsx.
 export const SITE_TITLE = { default: SITE_NAME, template: `%s · ${SITE_NAME}` }
 
@@ -36,7 +35,7 @@ export const CAMPUS_CYCLE = {
   pricingRule: 'Training equipment and professional coaching are included in every session.',
   // The clinic is NOT in the seed: you add it yourself in /admin (a later exercise in the course asks
   // you to add it), with its time slots. These are the agreed facts for it: Saturday 15:00 to 17:00,
-  // four 30-minute slots, two bicycles per slot.
+  // four 30-minute slots, two players per slot.
   // Nothing reads these; they are here so you type the same values in /admin.
   clinicDefaults: {
     day: 'Saturday',
