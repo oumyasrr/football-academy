@@ -1,48 +1,20 @@
 # Requirements
 
-What the site must do, written so that someone else can check it. Each requirement expresses a need of
-your users, and has a check that passes or fails on the live site. Add a row per requirement.
+Prepared for oumyasrr with AI assistance, based on the implemented site and reported live tests.
 
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per requirement. Cover both of your user tasks first, then accessibility,
-privacy and speed. The five columns:
-- **Id:** R1, R2 and so on. A number is never used again.
-- **Requirement:** who can do what, under which condition. It names no product.
-- **Serves:** the task or the need behind it, in the words of the user or the organisation, with
-  the evidence it rests on, or how you will collect it.
-- **Check:** the page, the action and the exact result on the live site, so that another person can
-  run the check without asking you.
-- **Result:** "passed" with the date you checked it on the live site, or "not yet" with what is
-  missing, for example "not yet: not built".
-
-A requirement says what the site must do. Ask of each line: can the same outcome be reached in a
-different way? "A user can see which events are full" is a requirement, because a "Full" label and
-"0 seats left" both reach it. "A red Full label on the button" is one way of building it.
-
-**Example of one row:** R1. Requirement: a user can reserve one seat at an event that still has
-seats, with a name and an e-mail address, and sees a confirmation that says the reservation is
-saved. Serves: reserving a seat; the events coordinator needs to know before each event how many
-people are coming. Check: on `/events`, open "Meet the author" and reserve a seat with made-up
-details: the confirmation says the reservation is saved, and the reservation is listed in `/admin`.
-Result: not yet: the reservation is listed in `/admin`, but the confirmation does not say that it
-is saved.
-
-</td></tr></table>
+Live site: https://football-academy-puce.vercel.app/
 
 | Id | Requirement | Serves | Check | Result |
 | --- | --- | --- | --- | --- |
-| R1 | TODO: who can do what, under which condition | TODO: the task or the need behind it | TODO: on the live site, what someone does, and what they must see | TODO: "passed" with the date you checked, or "not yet" with what is missing |
-| R2 | TODO: | TODO: | TODO: | TODO: |
+| R1 | A player can discover and choose between the three training programmes. | Task 1; the observed booking test revealed that the original homepage suggested only one choice. | Open the homepage, verify that three training previews appear, select Book a training session and verify that the training overview offers all three programmes. | passed — 3 December 2026, revised homepage and booking retest. |
+| R2 | A player can reserve a place in an available training time slot using made-up details and receive confirmation. | Task 1; reliable reservation. | Open a training from /clinics, select a future slot with places available, enter fictional name and email, submit and verify Booking saved with the selected session and time. | passed — 2 and 3 December 2026; final retest reported successful on 3 December. Future slots must remain available for assessment. |
+| R3 | A saved booking is recorded and reduces the available capacity by one. | Task 1; capacity planning. | Note the available places before booking, submit one valid test booking, return to the training page and check the remaining places. An authorised administrator verifies the booking in /admin. | passed — 2 December 2026; first test reduced capacity from 10 to 9 and the booking appeared in admin. |
+| R4 | A player can find coaches and understand their specialisations. | Task 2; choosing appropriate coaching. | Open Our Coaches, locate Adam Mitchell, Daniel Costa and Sarah Bennett, and open a profile to read the specialisation and biography. | passed — 2 December 2026. |
+| R5 | A player can navigate between a coach and their related training sessions in both directions. | Task 2; finding training that matches coaching expertise. | Open Adam Mitchell's profile, follow Speed & Agility Training, verify Adam and Sarah are listed, then open Sarah's profile and verify the related Speed & Agility session. | passed — 2 December 2026. |
+| R6 | Both primary user tasks can be completed using the keyboard without a mouse. | Accessibility; users who navigate with a keyboard. | In Chrome, reload the homepage and use Tab, Shift+Tab, Enter and the appropriate form keys to complete a test booking and navigate from Our Coaches to a related training. Verify visible focus and successful outcomes. | not yet: both tasks passed on 2 December 2026; repeat on the final homepage version. |
+| R7 | Both tasks remain usable at phone width without content clipping that prevents completion. | Accessibility and mobile use. | At 390 px width, start at the homepage, complete a test booking, then find a coach and follow a related training. Check for clipped controls or horizontal overflow. | not yet: both tasks passed on 2 December 2026; revised homepage visually checked and booking retested on 3 December. Repeat both tasks at the specified width on the final version. |
+| R8 | Users are informed that the academy is fictional and can read how analytics and the external map handle information. | Privacy and honest communication. | Open About, Contact and Privacy. Verify the fictional-project notice, illustrative map location and explanations of analytics and external map data. | passed — 3 December 2026, reported live content checks. This is not a legal compliance assessment. |
+| R9 | Public page popularity can be measured without sending booking confirmation page URLs as analytics page-view events. | Measurement and privacy. | In Chrome Network, filter for view requests, reload an ordinary public page and verify a successful page-view request. Complete a fictional booking, clear the log and reload the confirmation; verify no matching page-view request. | passed — 2 December 2026 for the observed requests. Broader referrer and event coverage has not been independently verified. |
+| R10 | Users can see an illustrative map of the Ghent location and still access contact information without relying on the map. | Location information and external integration. | Open Contact on desktop and at 390 px width. Verify the Blaarmeersen map, attribution, illustrative-location notice and separate map link. | passed — 3 December 2026 for the map display and notice; revised external link should be clicked again during final release checks. |
+| R11 | Public pages load quickly enough to allow both tasks without excessive waiting. | Speed and usability. | Run Lighthouse mobile performance on the live homepage and a training detail page, recording the date, conditions and results. Proposed acceptance target: performance score at least 80 on both pages. | not yet: no measured final-version performance result recorded. The proposed threshold needs team confirmation. |
+| R12 | A user cannot reserve more places than the available capacity. | Task 1; prevention of overbooking. | With authorised test data, create a future slot with one place, reserve it, then attempt a second reservation. Verify the second attempt is refused and capacity never becomes negative. | not yet: final live full-slot test not recorded. |
