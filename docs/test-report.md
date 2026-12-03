@@ -1,6 +1,8 @@
 # Test report
 
-Written by oumyasrr, with AI assistance drafting the report from the actual test observations.
+Team 14 – Football Academy | 3 December 2026
+
+Based on the actual test observations reported by the project owner.
 
 ## What was tested, and how
 
