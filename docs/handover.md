@@ -38,7 +38,7 @@ The service accounts belong to a student, not a real academy. Before any transfe
 2. Both tasks passed final-version keyboard and mobile regression checks on 3 December (R6, R7); check the revised external map link and exact 1100px layout.
 3. The project owner reported removing the temporary capacity-test bookings and slot after the successful R12 check on 3 December 2026; retain the regular slots.
 4. Review dependency audit findings and plan compatible security updates; do not run forced automated upgrades blindly.
-5. Measure mobile performance on the homepage and training detail (R11); confirm the proposed Lighthouse target.
+5. Mobile performance checked on 3 December: homepage 100/100 and training detail reported 100/100 (R11); confirm the proposed Lighthouse target with the team.
 6. Assign backup ownership and perform a restore exercise using isolated test data.
 7. Test with screen readers, additional devices, concurrent bookings and heavier traffic.
 8. Consider waiting lists and self-service cancellations if users need them.
