@@ -19,8 +19,8 @@ Prepared for oumyasrr with AI assistance, 3 December 2026.
 
 | Comparable site (its address) | Date we looked | One thing we learned from it |
 | --- | --- | --- |
-| [FUTI Football Academy](https://www.futi.be/academy) | 3 December 2026 (AI-assisted review) | Explain that training welcomes different skill levels and make registration easy to find. |
-| [B2B Football Academy](https://b2bfootballacademy.be/seances-horaires/) | 3 December 2026 (AI-assisted review) | Make schedules, capacity and equipment information easy to find before registration. |
+| [360 Football Training](https://360ft.be/) | 3 December 2026 (AI-assisted review of retrieved page content) | Present distinct training programmes with practical schedules and clear registration links. |
+| [RAAL Performance Academy](https://www.raal.be/raal-performance-academy/) | 3 December 2026 (AI-assisted review of retrieved page content) | Explain the skills developed, coaching qualifications, training times and location before registration. |
 
 | What we do not know yet | How and when we will find out |
 | --- | --- |
