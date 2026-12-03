@@ -17,7 +17,7 @@
 
 - **We chose:** OpenStreetMap on the Contact page.
 - **What we installed, and where its settings are:** An iframe using the OpenStreetMap export URL in src/app/(site)/contact/page.tsx, following recipe R11. The map shows an illustrative point near the Blaarmeersen sports park entrance in Ghent, explicitly not a real training venue. A separate link and the existing location text remain available. No API key is needed.
-- **How we checked that it does what we expected:** The initial city-centre map loaded on desktop, with visible attribution; zoom and the external link worked according to the tester. The revised location still needs verification: after deployment, open Contact on desktop and at 390px width, check the map, marker, attribution and external link, and verify that the privacy notice describes the map.
+- **How we checked that it does what we expected:** The initial city-centre map loaded on desktop, with visible attribution; zoom and the external link worked according to the tester. After PR #9 was deployed on 3 December 2026, the revised Blaarmeersen map was visually checked on desktop and mobile. The map loaded, fitted the page, displayed attribution and retained the external link and illustrative-location notice. The live privacy page was updated and checked on the same day. PR #10 improved contact spacing. Clicking the revised external link and checking the final layout at 390px remain release checks.
 - **Who took part in the decision:** Oumayma Aouassar with AI assistance; other team members' approval is not yet confirmed.
 
 ## Why
@@ -31,7 +31,7 @@
 - **Who maintains it:** The team maintains the map coordinates, label and privacy notice; the repository owner manages deployments.
 - **What we give up:** No real venue directions, routing or custom map data; this is a demonstration only.
 - **How we could leave the service later:** Remove the map section from Contact, redeploy and update the privacy notice.
-- **The personal data that leaves our site, and whether it needs a cookie banner:** The map provider receives network information including IP address and browser information when the iframe loads. No booking fields are passed to it; the iframe uses a no-referrer policy. The provider may use cookies, so the privacy notice must describe the external service and consent requirements should be assessed before a real launch. No blanket claim of cookie-free operation is made.
+- **The personal data that leaves our site, and whether it needs a cookie banner:** The map provider receives network information including IP address and browser information when the iframe loads. No booking fields are passed to it; the iframe uses a no-referrer policy. The provider may use cookies. The live privacy page now explains the external map, technical information received by the provider, illustrative location and absence of booking fields in the embed, with a link to the provider privacy policy. Consent requirements should be assessed before a real launch. No blanket claim of cookie-free operation is made.
 - **What happens to our site when the service is down:** Contact text and booking functionality remain available independently of the map.
 
 ## Facts read on
