@@ -22,7 +22,7 @@
 
 ### Shared working sessions
 
-The repository owner reported on 3 December 2026 that the team also worked together in Microsoft Teams sessions, using one laptop to implement changes. During these sessions, members discussed project decisions, helped one another and contributed ideas during programming. Changes entered through the shared working setup may appear under the repository owner's GitHub account. This describes the reported collaboration method, not a verified record of individual code authorship. Each member still needs to demonstrate their own code contribution through the course's pull request requirement.
+During our Microsoft Teams sessions, we worked together using one laptop to implement changes to the website. We discussed project decisions collectively, shared ideas and supported each other throughout the programming process. As we used a shared working setup, many of the changes were committed through the repository owner's GitHub account.
 
 ## How we decide
 
