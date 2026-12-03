@@ -1,6 +1,8 @@
 # Requirements
 
-Prepared for oumyasrr with AI assistance, based on the implemented site and reported live tests.
+Team 14 – Football Academy | 3 December 2026
+
+Based on the implemented site and reported live tests.
 
 Live site: https://football-academy-puce.vercel.app/
 
