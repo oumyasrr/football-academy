@@ -89,9 +89,9 @@ export const PAGES = [
     title: 'Football Academy',
     slug: 'home',
     // No word about the clinic's times here: it is not in the seed, and until you add it the home page
-    // says "The repair clinic opens soon".
+    // says "Training sessions are coming soon".
     intro:
-      'Football Academy is the bicycle repair service at the college. Bring your bicycle for a check or a repair.',
+      'Take your game to the next level. Develop your football skills and confidence through structured training sessions.',
     // No body: everything else on the home page comes from its own record: the clinic, and the pricing
     // rule from the Site facts global.
   },
@@ -102,18 +102,18 @@ export const PAGES = [
     body: richText([
       {
         paragraph:
-          'Football Academy is a fictional bicycle repair service at a college. Two staff members run it.',
+          'Football Academy is a fictional football training academy developed as part of a university project at Ghent University.',
       },
-      { heading: 'Checks and repairs' },
+      { heading: 'Our training sessions' },
       // No times here: the clinic's own page shows them from its record, once it is open.
       {
-        paragraph: 'Bring your bicycle for a check or a repair. When the repair clinic is open, you first book a time slot on its page.',
+        paragraph: 'Explore our training programmes, discover the coaches and reserve an available time slot online.',
       },
       { heading: 'Where to find us' },
       // A link, not the address: the Contact page shows the place from the Site facts global.
       { paragraph: ['See the ', { text: 'Contact page', url: '/contact' }, '.'] },
       { heading: 'Photo credits' },
-      { paragraph: 'The photos on this site come from Wikimedia Commons:' },
+      { paragraph: 'The following unused starter media are retained with their original Wikimedia Commons credits:' },
       {
         list: PHOTO_CREDITS.map((credit) => [
           { text: credit.title, url: credit.page },
@@ -127,10 +127,10 @@ export const PAGES = [
   {
     title: 'Contact',
     slug: 'contact',
-    intro: 'Questions about the repair clinic? Send us an e-mail.',
+    intro: 'Have questions about training sessions, coaches or bookings?',
     // Prose only: the Contact page shows the e-mail address and the place from the Site facts global.
     body: richText([
-      { paragraph: 'There is no contact form on this site: send an e-mail instead.' },
+      { paragraph: 'Explore the training sessions and coach profiles to find a programme that suits you. The location is illustrative only.' },
       {
         paragraph:
           'This site is a practice project, so the e-mail address above is not a real one: it ends in .example, a name set aside for examples, and nothing sent to it arrives anywhere.',
