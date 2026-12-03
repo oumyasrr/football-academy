@@ -35,8 +35,8 @@ The service accounts belong to a student, not a real academy. Before any transfe
 ## Left out, and in which order
 
 1. Maintain the regular future slots (added through 17 January 2027 on 3 December) and verify a booking with the required team code before hand-in.
-2. Repeat both tasks on the final version using keyboard only and at 390px width (R6, R7); check the revised external map link and exact 1100px layout.
-3. Remove the temporary capacity-test bookings and slot after the successful R12 check on 3 December 2026; retain the regular slots.
+2. Both tasks passed final-version keyboard and mobile regression checks on 3 December (R6, R7); check the revised external map link and exact 1100px layout.
+3. The project owner reported removing the temporary capacity-test bookings and slot after the successful R12 check on 3 December 2026; retain the regular slots.
 4. Review dependency audit findings and plan compatible security updates; do not run forced automated upgrades blindly.
 5. Measure mobile performance on the homepage and training detail (R11); confirm the proposed Lighthouse target.
 6. Assign backup ownership and perform a restore exercise using isolated test data.
