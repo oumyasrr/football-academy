@@ -30,10 +30,13 @@ export function SlotPicker({ slots, selected, error }: SlotPickerProps) {
     // id="timeSlot": the error box's link to this group. It scrolls to the group with "Choose a time" at
     // the top (scroll-mt-6 keeps a little space above it). tabIndex -1 lets the link move the keyboard
     // focus onto the group (Tab never stops on it); the next Tab then reaches the first open slot.
-    <fieldset id="timeSlot" tabIndex={-1} aria-describedby={error ? 'timeSlot-error' : undefined} className="grid min-w-0 scroll-mt-6 gap-3">
-      <legend className="mb-3 text-base font-semibold">
-        Choose a time <span className="font-normal text-ink-soft">(required)</span>
-      </legend>
+    <fieldset id="timeSlot" tabIndex={-1} aria-describedby={error ? 'timeSlot-error' : undefined} className="grid min-w-0 scroll-mt-6 gap-3">    
+<legend className="mb-3 text-base font-semibold">
+ Choose an available time slot <span className="font-normal text-ink-soft">(required)</span>
+</legend>
+<p className="text-sm text-ink-soft">
+  Only time slots with places remaining can be selected.
+</p>
       {error && <FieldError id="timeSlot-error">{error}</FieldError>}
       <ul className="grid gap-3 sm:grid-cols-2">
         {slots.map((slot) => {
