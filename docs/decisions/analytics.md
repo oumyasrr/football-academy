@@ -15,14 +15,14 @@
 ## The decision
 
 - **We chose:** Vercel Web Analytics on the existing Hobby plan.
-- **What we installed, and where its settings are:** The starter already includes @vercel/analytics. On 2 December 2026 the project owner enabled Analytics in Vercel, set NEXT_PUBLIC_ANALYTICS=vercel for Production only and redeployed successfully. This PR adds a client-side filter to exclude confirmation routes and remove query strings and fragments from other event URLs. The live privacy page now describes analytics.
-- **How we checked that it does what we expected:** On 2 December 2026 the project owner visited several live public pages. The Vercel dashboard showed one visitor, five page views and a 0% bounce rate. This verifies basic page-view collection, not the new privacy filter. After merging this PR, verify ordinary page views still arrive and inspect browser Network requests to confirm booking confirmation URLs and references are not sent.
+- **What we installed, and where its settings are:** The starter already includes @vercel/analytics. On 2 December 2026 the project owner enabled Analytics in Vercel, set NEXT_PUBLIC_ANALYTICS=vercel for Production only and redeployed successfully. PR #7 added a client-side filter to exclude confirmation routes and remove query strings and fragments from other event URLs. The live privacy page describes analytics, including the cookie-free design and 24-hour temporary identifier, updated on 3 December 2026.
+- **How we checked that it does what we expected:** On 2 December 2026 the project owner visited several live public pages. The Vercel dashboard showed one visitor, five page views and a 0% bounce rate. After PR #7 was merged and Production was Ready, the project owner inspected Chrome Network requests using the view filter. Reloading an ordinary public page produced a successful page-view request (HTTP 200). After completing a fictional booking, clearing the log and reloading the confirmation page produced no matching view request (0 of 26 requests). This verifies the observed page-view behaviour; it does not establish that every referrer or event payload is free of sensitive information.
 - **Who took part in the decision:** Oumayma Aouassar, with AI assistance. Other team members' approval has not been confirmed.
 
 ## Why
 
 - **Why we chose it:** The repository already contains the package and an environment-variable switch. The project already runs on Vercel. The Hobby activation screen and pricing documentation show 50,000 monthly events shared across projects, a one-month reporting window and no custom events. The provider documents cookie-free analytics and URL redaction.
-- **What this evidence cannot tell us:** Page views do not prove that a booking was completed or that users were satisfied. The first test only confirms collection, not meaningful traffic trends or legal compliance.
+- **What this evidence cannot tell us:** Page views do not prove that a booking was completed or that users were satisfied. The tests confirm basic collection and the observed confirmation-page exclusion, not meaningful traffic trends, complete payload coverage or legal compliance.
 
 ## Consequences
 
