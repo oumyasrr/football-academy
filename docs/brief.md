@@ -1,6 +1,6 @@
 # Project brief
 
-Prepared for oumyasrr with AI assistance, 3 December 2026.
+Team 14 – Football Academy | 3 December 2026
 
 ## What the site is for
 
