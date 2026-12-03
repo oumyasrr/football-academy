@@ -38,7 +38,7 @@ export default async function ContactPage() {
           <dd className="min-w-0 [overflow-wrap:anywhere]">{facts.place}</dd>
         </dl>
       )}
-      <section aria-labelledby="location-map" className="grid max-w-(--container-reading) gap-4">
+      <section aria-labelledby="location-map" className="mt-block grid max-w-(--container-reading) gap-4">
         <h2 id="location-map" className="text-xl">Our location</h2>
         <p>The map shows the Blaarmeersen sports and recreation area in Ghent as an illustrative location. Football Academy is fictional and has no actual training venue or affiliation with the park.</p>
         {/* The course map embed keeps the map attribution and a separate link as a fallback. */}
