@@ -4,12 +4,11 @@
 // every page at once.
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
-import { FramedCard } from '@/components/site/FramedCard'
 import { Hero } from '@/components/site/Hero'
 import { Notice } from '@/components/site/Notice'
 import { Badge } from '@/components/ui/badge'
 import { SITE_NAME } from '@/content/campus-cycle'
-import { formatWhen, imageFrom } from '@/lib/format'
+import { imageFrom } from '@/lib/format'
 import config from '@/payload.config'
 
 // Read the database on every visit, never once while the site is built: editors' changes then show
@@ -31,7 +30,7 @@ export default async function HomePage() {
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
   return (
-    <div className="grid gap-section pt-6 sm:pt-10">
+    <div className="grid min-w-0 grid-cols-1 gap-section pt-6 sm:pt-10">
       <Hero
         title={home?.title ?? SITE_NAME}
         text={home?.intro}
@@ -43,21 +42,21 @@ export default async function HomePage() {
         }
       />
 
-      <section aria-labelledby="clinic" className="grid gap-block">
+      <section aria-labelledby="clinic" className="grid min-w-0 grid-cols-1 gap-block">
         <div className="grid justify-items-start gap-3">
           <Badge tone="coral">Improve your game</Badge>
           <h2 id="clinic" className="text-2xl">Training sessions</h2>
           <p>Choose the training programme that matches your goals.</p>
         </div>
         {clinics.length > 0 ? (
-          <ul className="grid gap-block md:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid min-w-0 grid-cols-1 gap-block md:grid-cols-2 lg:grid-cols-3">
             {clinics.map((clinic) => (
-              <li key={clinic.id} className="grid">
-                <FramedCard title={clinic.name} href={`/clinics/${clinic.slug}`} accent="coral" headingLevel="h3">
-                  <p className="font-semibold">{formatWhen(clinic)}</p>
-                  <p>{clinic.summary}</p>
-                  <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
-                </FramedCard>
+              <li key={clinic.id} className="grid min-w-0">
+                <article className="framed offset-coral flex min-w-0 flex-col gap-stack p-4 sm:p-5">
+                  <h3 className="text-lg wrap-break-word">{clinic.name}</h3>
+                  <p className="wrap-break-word">{clinic.summary?.trim().split(/(?<=[.!?])\s+/)[0]}</p>
+                  <ButtonLink href={`/clinics/${clinic.slug}`} className="mt-auto w-fit max-w-full" aria-label={`Explore training: ${clinic.name}`}>Explore training</ButtonLink>
+                </article>
               </li>
             ))}
           </ul>
