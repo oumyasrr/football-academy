@@ -15,10 +15,14 @@
 
 ## How we communicate
 
-- **Where we talk:** Our shared WhatsApp group.
+- **Where we talk:** Our shared WhatsApp group and Microsoft Teams.
 - **How quickly we answer a teammate:** Within 24 hours.
-- **When and how long we meet:** No fixed meetings; we coordinate through WhatsApp whenever needed.
+- **When and how long we meet:** No fixed meeting schedule; we coordinate through WhatsApp and use Microsoft Teams for joint working sessions.
 - **Where we write down what we agreed:** In the shared WhatsApp group, with lasting project decisions recorded in the repository.
+
+### Shared working sessions
+
+The repository owner reported on 3 December 2026 that the team also worked together in Microsoft Teams sessions, using one laptop to implement changes. During these sessions, members discussed project decisions, helped one another and contributed ideas during programming. Changes entered through the shared working setup may appear under the repository owner's GitHub account. This describes the reported collaboration method, not a verified record of individual code authorship. Each member still needs to demonstrate their own code contribution through the course's pull request requirement.
 
 ## How we decide
 
