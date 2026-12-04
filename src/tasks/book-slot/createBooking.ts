@@ -15,7 +15,9 @@ import { membersAreaOn } from '@/lib/membersArea'
 import { SLOT_GONE_MESSAGE } from '@/collections/Bookings'
 import { FULL_MESSAGE } from './capacity'
 import { allowRequest, BOOKING_LIMIT, isTrapFilled } from './guards'
-
+const MAX_NAME_LENGTH = 100
+const MAX_EMAIL_LENGTH = 254
+const MAX_NOTE_LENGTH = 500
 // The fields a user fills in, as text. On any failure they go back to the form, so nothing is lost.
 // repairs: the ids of the repairs the user ticked (W6's repair choice); empty until W6.
 export type BookingValues = { timeSlot: string; name: string; email: string; note: string; repairs?: string[] }
@@ -113,14 +115,14 @@ async function check(values: BookingValues, clinicSlug: string, { payload, now }
   }
 
   if (!values.name) errors.name = 'Enter your name.'
-  else if (values.name.length > 100) errors.name = 'Your name can be at most 100 characters long.'
+  else if (values.name.length > MAX_NAME_LENGTH) errors.name = 'Your name can be at most 100 characters long.'
 
   if (!values.email) errors.email = 'Enter your e-mail address.'
-  else if (values.email.length > 254 || !EMAIL.test(values.email)) {
+  else if (values.email.length > MAX_EMAIL_LENGTH || !EMAIL.test(values.email)) {
     errors.email = EMAIL_MESSAGE
   }
 
-  if (values.note.length > 500) errors.note = 'The note can be at most 500 characters long.'
+  if (values.note.length > MAX_NOTE_LENGTH) errors.note = 'The note can be at most 500 characters long.'
 
   return errors
 }
