@@ -21,7 +21,7 @@ export default async function CoachesPage() {
               <FramedCard title={coach.name} href={`/coaches/${coach.slug}`} accent="coral" headingLevel="h2">
                 <p className="font-semibold">{coach.specialisation}</p>
                 <p>{coach.biography}</p>
-                <ButtonLink href={`/coaches/${coach.slug}`}>View coach profile</ButtonLink>
+                <ButtonLink href={`/coaches/${coach.slug}`} aria-label={`View coach profile: ${coach.name}`}>View coach profile</ButtonLink>
               </FramedCard>
             </li>
           ))}
