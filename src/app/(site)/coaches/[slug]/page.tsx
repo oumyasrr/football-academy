@@ -17,7 +17,10 @@ const findCoach = cache(async (slug: string) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const coach = await findCoach((await params).slug)
-  return coach ? { title: coach.name, description: coach.specialisation } : {}
+  return coach ? {
+  title: coach.name,
+  description: `Meet ${coach.name}, specialising in ${coach.specialisation}. Discover their background and training sessions.`
+} : {}
 }
 
 export default async function CoachPage({ params }: Props) {
