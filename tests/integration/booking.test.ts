@@ -230,7 +230,9 @@ describe('example task 2: book a clinic slot', () => {
       expect(result.field).toBe('timeSlot')
       expect(Object.keys(result.errors ?? {})).toEqual(['timeSlot', 'name', 'email', 'note'])
       expect(await book({ timeSlot: String(target.id), name: '   ' })).toMatchObject({ field: 'name' })
+      expect(await rows()).toHaveLength(0)
       expect((await book({ timeSlot: String(target.id), name: 'x'.repeat(100), note: 'y'.repeat(500) })).ok).toBe(true)
+      expect(await rows()).toHaveLength(1)
     })
 
     it('refuses a slot in the past, a slot of another clinic and a slot that does not exist', async () => {
